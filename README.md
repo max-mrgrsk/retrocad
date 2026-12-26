@@ -6,9 +6,9 @@
 </p>
 
 <p align="center">
-  <strong>How much CAD can you do with just a keyboard?</strong><br>
-  I built retrocad as a weekend project with the <a href="https://zoo.dev/docs/developer-tools/api">Zoo API</a> to find out.<br>
-  Pick a part, spin it in 3D and type what you want to change.
+  <strong>A little love letter to the <a href="https://zoo.dev/docs/developer-tools/api">Zoo API</a></strong><br>
+  I wanted a CAD terminal straight out of 1982. Zoo made it a weekend project.<br>
+  Tell Zookeeper what to change, spin the part in 3D and export a STEP file.
 </p>
 
 <p align="center">
@@ -48,7 +48,11 @@ Run `zoo auth login` in your shell with the [Zoo CLI](https://zoo.dev/docs/devel
 
 > Make all the gears 10 mm tall. Keep the tooth counts the same.
 
-The original gears are 5 mm tall. Turn the model sideways to see the difference. Edits are saved to a local working copy. Type `/undo` to go back or `/export step` to keep the result.
+Zookeeper updates the [gearset's KCL file](samples/planetary-gearset/main.kcl) and Zoo's modeling engine rebuilds the gears. Turn the model sideways to see the difference between 5 mm and 10 mm. Edits go into a local copy. Type `/undo` to go back or `/export step` to keep the result.
+
+My favorite part? Zoo put all that behind an API, so I had time to get the cursor glow just right.
+
+Want to build your own? Here's [how retrocad talks to Zookeeper](server/zoo.mjs) and [how it gets a 3D model back](server/visual.mjs).
 
 ## Keyboard
 
