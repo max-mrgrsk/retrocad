@@ -1,12 +1,26 @@
-# retrocad
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/retrocad.png">
+    <img src="docs/images/retrocad.gif" width="100%" alt="retrocad. Kit at a glowing green terminal beside a spinning PC fan. The prompt says /open PC Fan.">
+  </picture>
+</p>
 
-What if you could design a part on an old green terminal? I built **retrocad** for fun as a weekend project with the [Zoo API](https://zoo.dev/docs/developer-tools/api). Pick a model, type what you want to change, and watch it spin.
+<p align="center">
+  <strong>How much CAD can you do with just a keyboard?</strong><br>
+  I built retrocad as a weekend project with the <a href="https://zoo.dev/docs/developer-tools/api">Zoo API</a> to find out.<br>
+  Pick a part, spin it in 3D and type what you want to change.
+</p>
 
-![retrocad in green CRT mode, with the three Zoo Aquarium projects and the helical planetary gearset](docs/images/retro.jpg)
+<p align="center">
+  <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
+  <a href="#change-a-part">Change a part</a> &nbsp;·&nbsp;
+  <a href="#keyboard">Keyboard</a> &nbsp;·&nbsp;
+  <a href="docs/local.md">Local setup</a>
+</p>
 
-## Take it for a spin
+## Quick start
 
-With Node.js 22.18 or newer, npm and a WebGL 2 browser, you can try all three models without a Zoo account.
+You'll need **Node.js 22.18+**, npm and a browser with WebGL 2. All three samples work without a Zoo account.
 
 ```sh
 git clone https://github.com/max-mrgrsk/retrocad.git
@@ -15,59 +29,68 @@ npm ci
 npm start
 ```
 
-Open [127.0.0.1:1982](http://127.0.0.1:1982). Use **↑ ↓** to pick a model, **Enter** to open it and **Tab** to take the controls. Try **E** to see just the edges. **Esc** takes you back.
+Open [127.0.0.1:1982](http://127.0.0.1:1982), type `/open PC Fan` and hit <kbd>Enter</kbd>. Once the fan appears, press <kbd>Tab</kbd> to take the controls. Try <kbd>E</kbd> to see the edges of each blade. Press <kbd>Tab</kbd> again to get back to the prompt.
 
-## Make something
+<p align="center">
+  <a href="docs/images/retro.jpg"><img src="docs/images/retro.jpg" width="49%" alt="The helical planetary gearset in retrocad’s green CRT theme"></a>
+  <a href="docs/images/neon.jpg"><img src="docs/images/neon.jpg" width="49%" alt="The robot arm in retrocad’s cyan and violet neon theme"></a>
+</p>
 
-Sign in with `zoo auth login` using the [Zoo CLI](https://zoo.dev/docs/developer-tools/cli/manual), then type `/cli` in retrocad. This connects your account and loads your personal projects. Open the gearset and ask Zookeeper to change it.
+<p align="center">
+  <code>/style retro</code> for green scanlines and bleeps &nbsp;·&nbsp;
+  <code>/style neon</code> for cyan, violet and synths<br>
+  <sub>Late night? <code>/sound off</code></sub>
+</p>
 
-> Make the gears twice as tall.
+## Change a part
 
-The updated model appears alongside the conversation. Edits stay in a local working copy. You can export the editable KCL as a ZIP or take the part with you as a STEP, STL or GLB file.
+Run `zoo auth login` in your shell with the [Zoo CLI](https://zoo.dev/docs/developer-tools/cli/manual). Back in retrocad, type `/cli` to connect your account. Open the **Helical Planetary Gearset** and give Zookeeper a dimension to change.
 
-## Switch to neon
+> Make all the gears 10 mm tall. Keep the tooth counts the same.
 
-Type `/style neon` to switch from green scanlines and little computer bleeps to cyan, violet and synth sounds. Try `/style retro` to go back, or `/sound off` for some quiet.
+The original gears are 5 mm tall. Turn the model sideways to see the difference. Edits are saved to a local working copy. Type `/undo` to go back or `/export step` to keep the result.
 
-![retrocad in neon mode with the Zoo Aquarium robot arm](docs/images/neon.jpg)
+## Keyboard
 
-## Keyboard shortcuts
+Use <kbd>↑</kbd> <kbd>↓</kbd> to skim the projects and <kbd>Enter</kbd> to open one. Press <kbd>/</kbd> at the prompt to see commands as you type.
 
-| In the terminal | In the 3D view |
+<details>
+<summary><strong>Keyboard shortcuts and slash commands</strong></summary>
+
+| At the prompt | In the 3D view |
 | --- | --- |
-| **↑ ↓** select a project | **Arrows** orbit |
-| **Enter** open or send | **Shift + arrows** pan |
-| **/** browse commands | **+ / −** zoom |
-| **Tab** enter the view | **Space** pause or resume spin |
-| **Shift + Enter** add a line | **E** toggle edges |
-| **Esc** cancel or go back | **F** fit the model |
+| <kbd>↑</kbd> <kbd>↓</kbd> Select a project | <kbd>Arrows</kbd> Orbit |
+| <kbd>Enter</kbd> Open or send | <kbd>Shift</kbd> + arrows to pan |
+| <kbd>Shift</kbd> + <kbd>Enter</kbd> Add a line | <kbd>+</kbd> <kbd>−</kbd> Zoom |
+| <kbd>Tab</kbd> Enter 3D or complete a command | <kbd>Space</kbd> Pause or resume rotation |
+| <kbd>/</kbd> Browse commands | <kbd>E</kbd> Toggle edges |
+| <kbd>Esc</kbd> Cancel or go back | <kbd>F</kbd> Fit the model |
 
-| Try typing | What happens |
+| Command | What it does |
 | --- | --- |
-| `/open 02` | Opens a model by number or name |
-| `/new Spacer` | Starts a local draft. Use ← → to browse ideas and Tab to try one |
-| `/rename` | Selects the name so you can edit it locally |
-| `/back` | Returns to the project list |
-| `/ls flange` | Filters the list. Use `/ls` to clear the filter |
-| `/org` | Shows projects from your active Zoo organization |
-| `/undo` | Restores the previous model and starts a fresh conversation |
-| `/export step` | Downloads the model. Also accepts `stl`, `glb` and `zip` |
-| `/logout` | Disconnects retrocad and leaves the CLI signed in |
+| `/open 02` | Open by number or name. Try `/open Robot Arm`. |
+| `/new Spacer` | Start a draft. Browse ideas with ← → and press Tab to try one. |
+| `/rename` | Edit the selected project's local name. Press Enter to save. |
+| `/back` | Return to the project list. |
+| `/ls fan` | Filter by name. Use `/ls` to clear the filter. |
+| `/org` | Browse your active Zoo organization's projects. |
+| `/undo` | Restore the previous model and start a fresh conversation. |
+| `/export zip` | Save the editable KCL files. Use `/export glb` for the mesh. |
+| `/export step` | Export a STEP file through Zoo. Also accepts `stl`. |
+| `/logout` | Disconnect retrocad and leave the CLI signed in. |
 
-## What stays on your machine
+</details>
 
-The app starts with local samples. Once you connect, Zoo processes your prompts and project files for [Zookeeper](https://zoo.dev/docs/developer-tools/api/ml/open-a-websocket-to-a-zookeeper-agent-instance) and [CAD modeling](https://zoo.dev/docs/developer-tools/api/modeling/opens-a-websocket-to-a-zoo-kittycad-engine-instance). Even previewing a cloud project can use modeling time. [Zoo usage charges](https://zoo.dev/docs/developer-tools/api/billing) may apply.
+## Local files and Zoo
 
-Drafts and messages live under `.local/`, excluded from Git. Zoo may retain conversations too. **Keep the server on your own machine.** Anyone with access to the local service can use the configured Zoo account. Avoid shared hosts, tunnels and port forwarding.
+The samples load from disk. Drafts and messages live in `.local/`, which Git ignores. Once you connect, Zoo processes prompts and project files for [Zookeeper](https://zoo.dev/docs/developer-tools/api/ml/open-a-websocket-to-a-zookeeper-agent-instance) and [modeling](https://zoo.dev/docs/developer-tools/api/modeling/opens-a-websocket-to-a-zoo-kittycad-engine-instance). Zoo may retain conversations. Even previewing a cloud project can use modeling time and [incur charges](https://zoo.dev/docs/developer-tools/api/billing).
 
-[More on login, local storage and development](docs/local.md)
+**Keep the server on your own machine.** Anyone who can reach it can use the connected account. Avoid shared hosts, tunnels and port forwarding. [More on login, storage and development](docs/local.md).
 
 ## From the Aquarium
 
-The models in both screenshots come from [Zoo Aquarium](https://zoo.dev/aquarium). The same three projects ship with retrocad.
+The banner animates the blades of the [PC Fan](https://zoo.dev/aquarium/e11a54c2-7bb8-4bbe-bba9-e6b75d3a67ed). The screenshots show the [Helical Planetary Gearset](https://zoo.dev/aquarium/3e9eee84-c9e9-4e96-a97b-0867d14179d9) and [Robot Arm](https://zoo.dev/aquarium/63e649d5-e3ed-4e55-a310-b81c69daad85). All three ship with retrocad and come from [Zoo Aquarium](https://zoo.dev/aquarium).
 
-[Helical Planetary Gearset](https://zoo.dev/aquarium/3e9eee84-c9e9-4e96-a97b-0867d14179d9) · [Robot Arm](https://zoo.dev/aquarium/63e649d5-e3ed-4e55-a310-b81c69daad85) · [PC Fan](https://zoo.dev/aquarium/e11a54c2-7bb8-4bbe-bba9-e6b75d3a67ed)
+The little computer is [Kit](https://zoo.dev/aquarium/2280c557-6146-4989-ada8-3e0c9eb663ae), drawn from the front of [the original KCL model](https://github.com/KittyCAD/modeling-app/blob/0236d9673ea6176c5d48cf411de13a0ad6e25424/public/kcl-samples-legacy/kitt/main.kcl). Kit and the [sample source files](https://github.com/KittyCAD/modeling-app/tree/48c4b0c0cf02cde9a9e41f59aa73ef6459194ff9/public/kcl-samples) come from Zoo Design Studio under the [MIT license](NOTICE).
 
-Kit's little wink comes from the [Kitty CAD Mascot](https://zoo.dev/aquarium/2280c557-6146-4989-ada8-3e0c9eb663ae). The icon is a front view of [Kit's KCL model](https://github.com/KittyCAD/modeling-app/blob/0236d9673ea6176c5d48cf411de13a0ad6e25424/public/kcl-samples-legacy/kitt/main.kcl). The [sample source files](https://github.com/KittyCAD/modeling-app/tree/48c4b0c0cf02cde9a9e41f59aa73ef6459194ff9/public/kcl-samples) and Kit model come from Zoo Design Studio under the [MIT license](NOTICE).
-
-This is a personal project, independent of Zoo. Built with [Three.js](https://threejs.org/), Zoo's [KCL runtime](https://www.npmjs.com/package/@kittycad/kcl-wasm-lib) and IBM Plex Mono.
+retrocad is a personal project, independent of Zoo. Built with [Three.js](https://threejs.org/), Zoo's [KCL runtime](https://www.npmjs.com/package/@kittycad/kcl-wasm-lib) and [IBM Plex Mono](https://github.com/IBM/plex).
